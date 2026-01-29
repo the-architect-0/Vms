@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zakes Pirates</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Zakes Pirates Studio</h1>
+        <p class="subtitle"></p>
+    </header>
+    
+    <div class="instrument-selector">
+        <button class="instrument-btn active" data-instrument="piano">Piano</button>
+        <button class="instrument-btn" data-instrument="drums">Drums</button>
+        <button class="instrument-btn" data-instrument="guitar">Guitar</button>
+    </div>
+    
+    <div class="instrument-container" id="piano">
+        <div class="piano">
+            <!-- White keys -->
+            <div class="white-key" data-note="C"></div>
+            <div class="white-key" data-note="D"></div>
+            <div class="white-key" data-note="E"></div>
+            <div class="white-key" data-note="F"></div>
+            <div class="white-key" data-note="G"></div>
+            <div class="white-key" data-note="A"></div>
+            <div class="white-key" data-note="B"></div>
+            
+            <!-- Black keys -->
+            <div class="black-key" style="left: 10%;" data-note="C#"></div>
+            <div class="black-key" style="left: 24%;" data-note="D#"></div>
+            <div class="black-key" style="left: 39%;" data-note="Z#"></div>
+            <div class="black-key" style="left: 52%;" data-note="F#"></div>
+            <div class="black-key" style="left: 66%;" data-note="G#"></div>
+            <div class="black-key" style="left: 80%;" data-note="A#"></div>
+        </div>
+    </div>
+    
+    <div class="instrument-container" id="drums" style="display: none;">
+        <div class="drumpad-container">
+            <div class="drum-pad" data-sound="kick">Kick</div>
+            <div class="drum-pad" data-sound="snare">Snare</div>
+            <div class="drum-pad" data-sound="hihat">Hi-Hat</div>
+            <div class="drum-pad" data-sound="clap">Clap</div>
+            <div class="drum-pad" data-sound="tom1">Tom 1</div>
+            <div class="drum-pad" data-sound="tom2">Tom 2</div>
+            <div class="drum-pad" data-sound="cymbal">Cymbal</div>
+            <div class="drum-pad" data-sound="crash">Crash</div>
+        </div>
+    </div>
+    
+    <div class="instrument-container" id="guitar" style="display: none;">
+        <div class="guitar">
+            <div class="guitar-string" data-note="E"></div>
+            <div class="guitar-string" data-note="A"></div>
+            <div class="guitar-string" data-note="D"></div>
+            <div class="guitar-string" data-note="G"></div>
+            <div class="guitar-string" data-note="B"></div>
+            <div class="guitar-string" data-note="E"></div>
+              <div class="guitar-string" data-note="X"></div>
+            <div class="guitar-string" data-note="P"></div>
+              <div class="guitar-string" data-note="Q"></div>
+            <div class="guitar-string" data-note="W"></div>
+       
+       
+        </div>
+    </div>
+    
+    <div class="instructions">
+        <p>Use your computer keyboard (A-S-D-F-G-H-J for white keys, W-E-T-Y-U for black keys)</p>
+        <p>Or click/tap directly on the instruments to play</p>
+    </div>
+    
+
+    <script src="script.js">
+        
+    </script>
+</body>
+</html>

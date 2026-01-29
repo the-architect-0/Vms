@@ -1,0 +1,220 @@
+ * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            color: white;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            width: 100%;
+        }
+        
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .instrument-selector {
+            display: flex;
+            gap: 15px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .instrument-btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 50px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+        
+        .instrument-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        .instrument-btn.active {
+            background: rgba(255, 255, 255, 0.4);
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+        }
+        
+        .instrument-container {
+            width: 100%;
+            max-width: 900px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 25px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            margin-bottom: 30px;
+        }
+        
+        .piano {
+            display: flex;
+            height: 200px;
+            position: relative;
+        }
+        
+        .white-key {
+            flex: 1;
+            background: white;
+            border: 1px solid #ccc;
+            border-radius: 0 0 5px 5px;
+            margin: 0 2px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            z-index: 1;
+            transition: background 0.1s;
+        }
+        
+        .white-key:hover {
+            background: #f0f0f0;
+        }
+        
+        .white-key.active {
+            background: #ffbb33;
+        }
+        
+        .black-key {
+            width: 30px;
+            height: 120px;
+            background: #333;
+            border-radius: 0 0 4px 4px;
+            position: absolute;
+            cursor: pointer;
+            z-index: 2;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
+            transition: background 0.1s;
+        }
+        
+        .black-key:hover {
+            background: #555;
+        }
+        
+        .black-key.active {
+            background: #ff5500;
+        }
+        
+        .drumpad-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+        
+        .drum-pad {
+            aspect-ratio: 1;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .drum-pad:hover {
+            background: rgba(255, 255, 255, 0.25);
+        }
+        
+        .drum-pad.active {
+            background: rgba(255, 100, 100, 0.7);
+            transform: scale(0.95);
+            box-shadow: 0 0 20px rgba(255, 100, 100, 0.5);
+        }
+        
+        .guitar {
+            display: flex;
+            justify-content: space-between;
+            height: 150px;
+        }
+        
+        .guitar-string {
+            width: 70px;
+            background: linear-gradient(transparent, transparent) padding-box,
+                        repeating-linear-gradient(180deg, #ddd 0, #ddd 2px, transparent 2px, transparent 5px) border-box;
+            border-left: 2px solid transparent;
+            border-right: 2px solid transparent;
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .guitar-string::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 100%;
+        }
+        
+        .guitar-string.active::before {
+            background: rgba(255, 200, 0, 0.3);
+            animation: vibrate 0.5s linear;
+        }
+        
+        @keyframes vibrate {
+            0% { width: 30px; }
+            50% { width: 40px; }
+            100% { width: 30px; }
+        }
+        
+        .instructions {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            text-align: center;
+            max-width: 600px;
+        }
+        
+        footer {
+            margin-top: auto;
+            padding: 20px;
+            text-align: center;
+            opacity: 0.8;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .piano {
+                height: 150px;
+            }
+            
+            .black-key {
+                height: 90px;
+            }
+            
+            .guitar {
+                height: 120px;
+            }
+        }
